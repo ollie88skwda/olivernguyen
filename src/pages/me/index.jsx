@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, BookOpenText, CalendarClock, FileText, FlaskConical, GraduationCap, HeartPulse, Repeat } from "lucide-react";
+import { ArrowUpRight, BookOpenText, Map as MapIcon, CalendarClock, FileText, FlaskConical, GraduationCap, HeartPulse, Repeat } from "lucide-react";
 
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Display, MonoLabel } from "@/components/brand";
@@ -9,6 +9,7 @@ import "./me.css";
 // Gated by RequireOwner in Routes.js (server-checked owner id). Each linked
 // page keeps its own gate; this page only collects the links.
 const PAGES = [
+  { href: "/me/teacher-sitemap", title: "clarity teacher sitemap", body: "Every teacher screen, rebuilt automatically when it changes.", icon: MapIcon, gate: "Owner sign-in" },
   { href: "/verifier", title: "The Verifier", body: "How the agent setup is doing, proposals and experiments.", icon: FlaskConical, gate: "Owner sign-in" },
   { href: "/studio", title: "Essay Studio", body: "College essays, drafts and versions.", icon: BookOpenText, gate: "Sign-in" },
   { href: "/transfer", title: "Transfer", body: "Move files between devices.", icon: Repeat, gate: "Sign-in" },

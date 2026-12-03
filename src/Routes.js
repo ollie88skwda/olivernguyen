@@ -48,6 +48,7 @@ const TimeBlocks = lazy(() => import("./pages/time-blocks/TimeBlocksPage.jsx"));
 const MomFifty = lazy(() => import("./pages/mom/index.js"));
 const Verifier = lazy(() => import("./pages/verifier/index.jsx"));
 const OwnerHub = lazy(() => import("./pages/me/index.jsx"));
+const TeacherSitemap = lazy(() => import("./pages/me/teacher-sitemap/index.jsx"));
 
 // Dev-only component gallery (/_components). Behind import.meta.env.DEV so the
 // route, its chunk and the whole component-gallery tree are absent from a
@@ -84,7 +85,7 @@ const ClerkBridge = ({ children }) => {
 // pages/top_bar (grain retired, /debt dropped, TERM|GRAPH toggle added);
 // top_bar.js stays in the tree unmounted (P4 policy).
 // /be-my-girlfriend and the restored /mom + /mum page opt out of chrome.
-const NO_CHROME = ["/be-my-girlfriend", "/bemygirlfriend", "/girlfriend", "/mom", "/mum", "/verifier"];
+const NO_CHROME = ["/be-my-girlfriend", "/bemygirlfriend", "/girlfriend", "/mom", "/mum", "/verifier", "/me/teacher-sitemap"];
 
 const isPublicAsset = (href) => {
   try {
@@ -234,6 +235,13 @@ export const Routes = () => {
           <RequireOwner>
             <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#08090a" }} />}>
               <Verifier />
+            </Suspense>
+          </RequireOwner>
+        </Route>
+        <Route path="/me/teacher-sitemap">
+          <RequireOwner>
+            <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#fcf9f4" }} />}>
+              <TeacherSitemap />
             </Suspense>
           </RequireOwner>
         </Route>
